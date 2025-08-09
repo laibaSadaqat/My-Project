@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-compatible"content="IE-edge">
+        <meta name="viewport"content=width-device-width,initial scale=0.1>
+        <title>Pseudo-Class Playground</title>
+        <link rel="stylesheet"href="project.css">
+      </head>
+    <body>
+        <h1>Pseudo-Class & Selectors Playground</h1>
+        
+        <h2>Zebra Table using<code>:nth-child</code></h2>
+        <table class="Zebra-table">
+            <tr><th>Styled checkboxes</th><th>Roll no.</th><th>Student Name</th></tr>
+            <tr><td><label><input type="checkbox"><span>Option 1</span></label></td><td>1</td><td>Ayesha</td></tr>
+            <tr><td><label><input type="checkbox"><span>Option 2</span></label></td><td>2</td><td>Aqsa</td></tr>
+            <tr><td><label><input type="checkbox"><span>Option 3</span></label></td><td>3</td><td>Laiba</td></tr>
+            <tr><td><label><input type="checkbox"><span>Option 4</span></label></td><td>4</td><td>Raheel</td></tr>
+        </table>    
+        <h2>Tab system using<code>:target</code></h2>
+        <div class="tabs">
+            <div class="tabs-nav">
+                <a href="#tab1">Tab 1</a>
+                <a href="#tab2">Tab 2</a>
+                <a href="#tab3">Tab 3</a>
+                <a href="#tab4">Tab 4</a>
+            </div>
+            <div id="tab1"class=tab-content>
+                 <strong>This is the content of tab 1</strong>
+                 <p>targeted with<code>:target</code></p>
+            </div>
+            <div id="tab2"class=tab-content>
+                 <strong>This is the content of tab 2</strong>
+                 <p>switch the tab by clicking above</p>
+            </div>
+            <div id="tab3"class=tab-content> 
+                 <strong>This is the content of tab 3</strong>
+                 <p>search for your required information</p>
+            </div>
+            <div id="tab4"class=tab-content>
+                 <strong>This is the content of tab 4</strong>
+                 <p>Thanks for checking!</p>
+            </div>
+        </div>
+        <h2>Icon styling with Attribute Selectors</h2>
+        <div>
+        <p class="icon" data-icon="info">This is an information message</p>
+        <p class="icon" data-icon="warning">This is a warning message</p>
+        <p class="icon" data-icon="success">This is a success message</p>
+        </div>
+    </body>
+    </html>

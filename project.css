@@ -1,0 +1,74 @@
+body{
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: rgb(216, 227, 228);
+}
+h2{
+    border-bottom: 2px solid #181414;
+    padding-bottom:10px ;
+}
+.Zebra-table{
+    width:80% ;
+    margin-bottom: 20px;
+   /* border-collapse: separate;*/
+}
+.Zebra-table th,.Zebra-table td{
+    border: 1px solid #7a6f6f;
+    padding: 10px;
+}
+
+.Zebra-table tr:nth-child(even) {
+      background-color: #e8f5e9;
+}
+
+.Zebra-table tr:nth-child(odd) {
+      background-color: #aa8f98;
+}
+
+.checkboxes label{
+    display: block;
+    margin-bottom: 10px;
+}
+.tabs-nav a {
+      margin-right: 20px;
+      text-decoration:none;
+      background-color: #c6cdd6;
+      border-radius: 3px;
+      color: #282a2c;
+    }
+.tab-content {
+      display:none;
+      padding: 15px;
+      margin-top: 10px;
+      background-color: #fff;
+      border: 1px solid #2e2a3f;
+    }
+.tab-content:target {
+      display: block;
+    }
+
+
+
+    [data-icon="info"] {
+      color: blue;
+    }
+
+    [data-icon="warning"] {
+      color: orange;
+    }
+
+    [data-icon="success"] {
+      color: green;
+    }
+
+    .icon::before {
+      content: "⚠️ ";
+    }
+
+    [data-icon="info"]::before {
+      content: "ℹ️ ";
+    }
+
+    [data-icon="success"]::before {
+      content: "✅ ";
+    }

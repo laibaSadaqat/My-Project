@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuck Norris Joke App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      max-width: 500px;
+      text-align: center;
+    }
+    button, select {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+    }
+    button:hover, select:hover {
+      background: #444;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>  
+    <div class="card">
+        <h2>Chuck Norris Joke App 🤠</h2>
+        <p id="joke">Click the button to get a joke!</p>
+    <select id="category">
+        <option value="">-- Select Category --</option>
+    </select>
+
+        <button onclick="getJoke()">Get Random Joke</button>
+
+    </div>  
+  <script>
+    const jokeEl = document.getElementById('joke');
+    const categorySelect = document.getElementById('category');
+
+    // Fetch categories and populate dropdown
+    async function loadCategories() {
+      const res = await fetch('https://api.chucknorris.io/jokes/categories');
+      const categories = await res.json();
+      categories.forEach(cat => {
+        let opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+    }
+
+    // Fetch a random joke (optionally by category)
+    async function getJoke() {
+      let url = 'https://api.chucknorris.io/jokes/random';
+      if (categorySelect.value) {
+        url += `?category=${categorySelect.value}`;
+      }
+
+      const res = await fetch(url);
+      const data = await res.json();
+      jokeEl.textContent = data.value;
+    }
+
+    // Load categories on start
+    loadCategories();
+  </script></body>
+</html> 
